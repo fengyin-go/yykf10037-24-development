@@ -11,13 +11,20 @@ from app.seed import SEED_ROWS
 
 
 class Store:
+    # 内部领域表：支撑社会捐赠召回等专项业务，不计入通用业务模块清单。
+    INTERNAL_TABLES = {
+        "donation_allocation",
+        "donation_recall_order",
+        "donation_recall_event",
+    }
+
     def __init__(self) -> None:
         self._tables: dict[str, list[dict[str, Any]]] = {
             name: [dict(row) for row in rows] for name, rows in SEED_ROWS.items()
         }
 
     def module_names(self) -> list[str]:
-        return sorted(self._tables)
+        return sorted(name for name in self._tables if name not in self.INTERNAL_TABLES)
 
     def rows(self, module: str) -> list[dict[str, Any]]:
         return self._tables.setdefault(module, [])

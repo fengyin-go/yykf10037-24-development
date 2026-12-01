@@ -9,6 +9,14 @@
         <button class="btn primary" data-testid="open-create" type="button" @click="openCreate">
           登记{{ meta.entity }}
         </button>
+        <RouterLink
+          v-if="meta.key === 'donation'"
+          class="btn"
+          to="/donation-recall"
+          data-testid="open-recall"
+        >
+          批量召回与交割单
+        </RouterLink>
         <button class="btn" data-testid="export" type="button" @click="exportRows">
           导出{{ meta.name }}清单
         </button>
